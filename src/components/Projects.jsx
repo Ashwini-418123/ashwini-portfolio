@@ -16,6 +16,9 @@ function Projects({ onOpenProject }) {
           <article className="project-card panel" key={project.id}>
             <h3>{project.title}</h3>
             <span className="project-subtitle">{project.subtitle}</span>
+            <div className="tags">
+              {project.technologies.map((technology) => <span key={technology}>{technology}</span>)}
+            </div>
             <button className="text-button" type="button" onClick={() => onOpenProject(project)}>
               View details <ArrowRight />
             </button>

@@ -626,6 +626,10 @@
   line-height: 1.45;
 }
 
+.project-card .tags {
+  margin-top: 22px;
+}
+
 .text-button {
   display: inline-flex;
   align-items: center;
@@ -655,6 +659,23 @@
   align-items: center;
   gap: 26px;
   padding: 38px;
+}
+
+.education-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.education-meta span {
+  padding: 7px 10px;
+  color: #bcbac9;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
 }
 
 .contact-grid {
@@ -802,6 +823,11 @@
   margin: 12px 0 14px;
   font-size: clamp(2rem, 5vw, 3.2rem);
   letter-spacing: -0.05em;
+}
+
+.modal-project-subtitle {
+  margin-bottom: 24px;
+  line-height: 1.45;
 }
 
 .modal-lead {

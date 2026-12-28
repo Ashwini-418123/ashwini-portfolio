@@ -29,8 +29,8 @@ function ProjectModal({ project, onClose }) {
         <button className="modal-close" type="button" onClick={onClose} aria-label="Close project details">
           <X />
         </button>
-        <span className="eyebrow">{project.subtitle}</span>
         <h2 id="project-modal-title">{project.title}</h2>
+        <span className="eyebrow modal-project-subtitle">{project.subtitle}</span>
         <div className="modal-section">
           <h3>Architecture & Flows</h3>
           <ul>
@@ -41,7 +41,11 @@ function ProjectModal({ project, onClose }) {
         </div>
         <div className="modal-section">
           <h3>My Ownership</h3>
-          <p>{project.ownership}</p>
+          <ul>
+            {project.ownership.map((point) => (
+              <li key={point}><CheckCircle2 /> {point}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </div>
