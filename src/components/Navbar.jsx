@@ -4,11 +4,30 @@ import { navigation } from '../data/portfolioData'
 
 function Navbar({ onOpenResume }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('home')
 
   useEffect(() => {
     const closeMenu = () => setMenuOpen(false)
     window.addEventListener('resize', closeMenu)
     return () => window.removeEventListener('resize', closeMenu)
+  }, [])
+
+  useEffect(() => {
+    const sections = navigation
+      .map((item) => document.querySelector(item.href))
+      .filter(Boolean)
+
+    const updateActiveSection = () => {
+      const headerOffset = 140
+      const current = sections.reduce((active, section) => (
+        section.getBoundingClientRect().top <= headerOffset ? section : active
+      ), sections[0])
+      if (current) setActiveSection(current.id)
+    }
+
+    updateActiveSection()
+    window.addEventListener('scroll', updateActiveSection, { passive: true })
+    return () => window.removeEventListener('scroll', updateActiveSection)
   }, [])
 
   return (
@@ -30,7 +49,16 @@ function Navbar({ onOpenResume }) {
 
       <nav className={menuOpen ? 'nav-links is-open' : 'nav-links'} aria-label="Primary navigation">
         {navigation.map((item) => (
-          <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+          <a
+            key={item.href}
+            href={item.href}
+            className={activeSection === item.href.slice(1) ? 'is-active' : ''}
+            aria-current={activeSection === item.href.slice(1) ? 'page' : undefined}
+            onClick={() => {
+              setActiveSection(item.href.slice(1))
+              setMenuOpen(false)
+            }}
+          >
             {item.label}
           </a>
         ))}

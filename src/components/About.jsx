@@ -5,49 +5,47 @@ function About() {
   return (
     <section className="section-shell" id="about">
       <SectionHeading
-        eyebrow="About"
-        title="Building complete applications, one layer at a time."
+        eyebrow="About Me"
+        title="Connecting thoughtful design with reliable engineering."
       />
       <div className="about-grid">
         <article className="about-main panel">
           <p>
-            I believe great software comes from connecting thoughtful design with reliable
-            engineering. As a Full Stack Developer with approximately two years of
-            professional experience, I&apos;ve contributed to client-based projects involving
-            web applications, mobile development and backend functionality.
+            With nearly 2 years of experience working with React.js, TypeScript,
+            JavaScript, SQL, and a solid foundation in Java, I focus on turning complex
+            product requirements into clean, maintainable software. I enjoy owning features
+            across the full stack—from crafting responsive web and mobile interfaces to
+            designing structured APIs, managing relational data flows, and ensuring solid
+            end-to-end test coverage.
           </p>
           <p>
-            My experience spans Java, JavaScript, TypeScript, React, Angular, REST API
-            integration, PostgreSQL and SQL, along with automated testing using Playwright.
+            At Indpro AB, I&apos;ve contributed to production web and mobile platforms ranging
+            from multi-tenant SaaS applications to enterprise portals and claims-management
+            systems. That hands-on experience has taught me how to work effectively with
+            third-party integrations, role-based access control, and real-world edge cases
+            where reliability matters most.
           </p>
           <p>
-            From developing intuitive user interfaces and implementing application features
-            to integrating backend services, managing data and troubleshooting technical
-            issues, I enjoy working across different layers of software development.
-          </p>
-          <p>
-            I focus on writing clean, maintainable code, understanding problems before
-            solving them and building reliable applications that deliver practical value.
+            Whether I&apos;m shipping a new workflow from scratch, optimizing an existing feature,
+            or tracking down a tricky production bug, I prioritize readable code, practical
+            tradeoffs, and clear collaboration with product, design, and engineering teams.
           </p>
         </article>
         <div className="about-facts">
           <article className="fact-card panel">
             <Code2 />
             <strong>Full Stack Development</strong>
-            <p>Building responsive web and mobile interfaces backed by clean, maintainable application logic.</p>
-            <span>React • Angular • TypeScript • Java</span>
+            <p>Building responsive web and mobile interfaces with HTML, CSS, React.js, Next.js, Angular, TypeScript, and React Native / Ionic, backed by Node.js and NestJS.</p>
           </article>
           <article className="fact-card panel">
             <Layers3 />
             <strong>APIs & Data Workflows</strong>
-            <p>Connecting frontends to backend services, managing relational data, and keeping complex workflows in sync.</p>
-            <span>REST APIs • PostgreSQL • SQL</span>
+            <p>Designing REST APIs, modeling data in PostgreSQL and SQL, handling third-party integrations, and implementing role-based access control.</p>
           </article>
           <article className="fact-card panel">
             <TestTube2 />
             <strong>Testing & Reliability</strong>
-            <p>Catching bugs early, maintaining production features, and verifying critical user flows before release.</p>
-            <span>Playwright E2E • Debugging • Maintenance</span>
+            <p>Writing end-to-end tests with Playwright, debugging systematically, and keeping codebases clean and easy to maintain over time.</p>
           </article>
         </div>
       </div>
