@@ -47,13 +47,14 @@ function ResumeModal({ open, onClose }) {
             <p>B.E. in Electronics and Communication Engineering</p>
           </div>
         </div>
-        <div className="resume-note">
+        <a
+          className="resume-download"
+          href="/Resume_Ashwini_Kitturkar.pdf"
+          download="Resume_Ashwini_Kitturkar.pdf"
+        >
           <Download />
-          <span>
-            A downloadable resume file has not been provided yet. Replace this preview with your final PDF
-            when available.
-          </span>
-        </div>
+          Download Resume PDF
+        </a>
       </div>
     </div>
   )
