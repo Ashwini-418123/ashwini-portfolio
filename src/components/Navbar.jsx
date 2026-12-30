@@ -1,16 +1,35 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { navigation } from '../data/portfolioData'
 
 function Navbar({ onOpenResume }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
+  const headerRef = useRef(null)
 
   useEffect(() => {
     const closeMenu = () => setMenuOpen(false)
     window.addEventListener('resize', closeMenu)
     return () => window.removeEventListener('resize', closeMenu)
   }, [])
+
+  useEffect(() => {
+    if (!menuOpen) return undefined
+
+    const closeOnOutsideClick = (event) => {
+      if (!headerRef.current?.contains(event.target)) setMenuOpen(false)
+    }
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+
+    document.addEventListener('pointerdown', closeOnOutsideClick)
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsideClick)
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [menuOpen])
 
   useEffect(() => {
     const sections = navigation
@@ -31,7 +50,7 @@ function Navbar({ onOpenResume }) {
   }, [])
 
   return (
-    <header className="site-header">
+    <header className="site-header" ref={headerRef}>
       <a className="brand" href="#home" aria-label="Ashwini Kitturkar home">
         <span>AK</span>
         <strong>Ashwini Kitturkar</strong>
